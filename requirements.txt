@@ -1,0 +1,8 @@
+# Python 3.11 is the recommended project runtime.
+requests>=2.31,<3
+pandas>=2.2,<3
+python-dotenv>=1,<2
+streamlit>=1.40,<2
+snowflake-connector-python>=3.15,<5
+dbt-snowflake>=1.9,<2
+fivetran-connector-sdk>=2,<3
