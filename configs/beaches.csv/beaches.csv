@@ -1,8 +1,0 @@
-beach_id,name,city,state,lat,lon,radius_km,timezone,habitat,noaa_station,datum,tide_threshold
-la-jolla-cove,La Jolla Cove,San Diego,CA,32.850,-117.272,1,America/Los_Angeles,Rocky coast,9410230,MLLW,
-false-point,False Point,San Diego,CA,32.813,-117.272,1,America/Los_Angeles,Tide pools,9410230,MLLW,
-asilomar-state-beach,Asilomar State Beach,Pacific Grove,CA,36.621,-121.942,1,America/Los_Angeles,Rocky coast,9413450,MLLW,
-hanauma-bay,Hanauma Bay,Honolulu,HI,21.269,-157.694,1,Pacific/Honolulu,Coral reef,1612340,MLLW,
-waikiki-beach,Waikiki Beach,Honolulu,HI,21.276,-157.826,1,Pacific/Honolulu,Sandy beach/reef,1612340,MLLW,
-la-jolla-shores,La Jolla Shores,San Diego,CA,32.857,-117.257,1,America/Los_Angeles,Sandy beach,9410230,MLLW,
-whalers-cove,Whalers Cove,Point Lobos,CA,36.520,-121.940,1,America/Los_Angeles,Rocky cove,9413450,MLLW,
