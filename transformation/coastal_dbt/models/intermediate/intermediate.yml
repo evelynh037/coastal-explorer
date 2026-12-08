@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: dim_beaches
+    description: Typed beach configuration derived from the canonical beaches seed.
+    columns:
+      - name: beach_id
+        tests: [not_null, unique]
+      - name: noaa_station
+        tests: [not_null]
+  - name: int_beach_observations
+    description: One row per public, un-obscured observation and matched beach.
+    columns:
+      - name: observation_beach_key
+        tests: [not_null, unique]
+      - name: observation_id
+        tests: [not_null]
+      - name: beach_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('beaches')
+                field: beach_id
+      - name: noaa_station
+        tests: [not_null]
+  - name: int_beach_tide_predictions
+    description: NOAA prediction points mapped to beaches through their configured station.
+    columns:
+      - name: beach_station_timestamp_key
+        tests: [not_null, unique]
+      - name: beach_id
+        tests: [not_null]
+      - name: station_id
+        tests: [not_null]
+      - name: timestamp_utc
+        tests: [not_null]
+  - name: int_beach_water_levels
+    description: NOAA measured water-level points mapped to beaches through their configured station.
+    columns:
+      - name: beach_station_timestamp_key
+        tests: [not_null, unique]
+      - name: beach_id
+        tests: [not_null]
+      - name: station_id
+        tests: [not_null]
+      - name: timestamp_utc
+        tests: [not_null]
+  - name: int_species_daily_counts
+    description: Daily observations and observers by beach and iNaturalist taxon, using local observation dates when observation times are available.
+    columns:
+      - name: beach_id
+        tests: [not_null]
+      - name: taxon_id
+        tests: [not_null]
+      - name: local_observation_date
+        tests: [not_null]
+      - name: observation_count
+        tests: [not_null]
+  - name: int_species_tide_matched
+    description: Timed observations paired with the closest measured MLLW water level within 30 minutes. Predictions are not used.
+    columns:
+      - name: observation_beach_key
+        tests: [not_null, unique]
+      - name: station_id
+        tests: [not_null]
+      - name: measured_at_utc
+        tests: [not_null]
+      - name: time_difference_seconds
+        tests: [not_null]

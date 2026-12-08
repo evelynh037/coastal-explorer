@@ -1,0 +1,25 @@
+name: coastal_explorer
+version: "1.0.0"
+config-version: 2
+profile: coastal_explorer
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  coastal_explorer:
+    +materialized: table
+    staging:
+      +schema: STAGING
+    intermediate:
+      +schema: INTERMEDIATE
+    marts:
+      +schema: MARTS
+
+seeds:
+  coastal_explorer:
+    +schema: STAGING
+    +quote_columns: false

@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: fct_beach_daily_species
+    description: Daily observation, species and observer counts by beach.
+    columns:
+      - name: beach_id
+        tests: [not_null]
+      - name: local_observation_date
+        tests: [not_null]
+      - name: observation_count
+        tests: [not_null]
+  - name: fct_beach_daily_tide_predictions
+    description: Local-day aggregates of NOAA predictions; values are forecasts, not measurements.
+    columns:
+      - name: beach_id
+        tests: [not_null]
+      - name: local_prediction_date
+        tests: [not_null]
+      - name: lowest_predicted_tide_ft
+        tests: [not_null]
+  - name: fct_beach_daily_water_levels
+    description: Local-day aggregates of NOAA measured water levels; not forecasts.
+    columns:
+      - name: beach_id
+        tests: [not_null]
+      - name: local_measurement_date
+        tests: [not_null]
+      - name: measurement_count
+        tests: [not_null]
+  - name: fct_species_rolling
+    description: Current beach-level species counts over rolling 7, 14, 30 and 365-day windows. Observer totals are distinct across the whole window.
+    columns:
+      - name: beach_id
+        tests: [not_null]
+      - name: taxon_id
+        tests: [not_null]
+      - name: as_of_date
+        tests: [not_null]
+      - name: observations_365d
+        tests: [not_null]
+      - name: observers_365d
+        tests: [not_null]
+  - name: fct_rare_species_sightings
+    description: "Recent observations of locally uncommon candidate taxa. Heuristic: bottom 10% by 365-day observation count, deterministic taxon-ID tie break, at least 3 records per taxon and at least 10 taxa in the beach baseline. Not an endangered-species classification."
+    columns:
+      - name: observation_id
+        tests: [not_null]
+      - name: beach_id
+        tests: [not_null]
+      - name: taxon_id
+        tests: [not_null]
+      - name: local_frequency_rank
+        tests: [not_null]

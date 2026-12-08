@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: inaturalist
+    database: "{{ env_var('INATURALIST_SOURCE_DATABASE', 'FIVETRAN') }}"
+    schema: "{{ env_var('INATURALIST_SOURCE_SCHEMA', 'COASTAL_EXPLORER_INATURALIST_RAW') }}"
+    tables:
+      - name: raw_species_observations
+        config:
+          loaded_at_field: retrieved_at
+          freshness:
+            warn_after: {count: 2, period: day}
+            error_after: {count: 3, period: day}
+
+  - name: noaa
+    database: "{{ env_var('NOAA_SOURCE_DATABASE', 'FIVETRAN') }}"
+    schema: "{{ env_var('NOAA_SOURCE_SCHEMA', 'COASTAL_EXPLORER_NOAA_RAW') }}"
+    tables:
+      - name: raw_tide_predictions
+        config:
+          loaded_at_field: retrieved_at
+          freshness:
+            warn_after: {count: 2, period: day}
+            error_after: {count: 3, period: day}
+      - name: raw_water_levels
+        config:
+          loaded_at_field: retrieved_at
+          freshness:
+            warn_after: {count: 2, period: day}
+            error_after: {count: 3, period: day}

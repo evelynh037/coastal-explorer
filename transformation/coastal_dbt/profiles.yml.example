@@ -1,0 +1,14 @@
+coastal_explorer:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'PUBLIC') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'COASTAL_EXPLORER_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'COASTAL_EXPLORER_DB') }}"
+      schema: "{{ env_var('DBT_DEFAULT_SCHEMA', 'DBT_DEV') }}"
+      threads: 4
+      client_session_keep_alive: false

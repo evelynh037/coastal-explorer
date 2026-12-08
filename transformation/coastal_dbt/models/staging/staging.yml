@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_species_observations
+    description: Typed iNaturalist observations with public coordinates and source metadata.
+    columns:
+      - name: observation_id
+        tests: [not_null, unique]
+      - name: retrieved_at
+        tests: [not_null]
+  - name: stg_tide_predictions
+    description: Hourly NOAA predictions, kept distinct from measured water levels.
+    columns:
+      - name: station_id
+        tests: [not_null]
+      - name: timestamp_utc
+        tests: [not_null]
+      - name: tide_height_ft
+        tests: [not_null]
+  - name: stg_water_levels
+    description: NOAA measured water levels, kept distinct from predictions.
+    columns:
+      - name: station_id
+        tests: [not_null]
+      - name: timestamp_utc
+        tests: [not_null]
+
+seeds:
+  - name: beaches
+    description: Beach centers, radius and candidate NOAA station mapping sourced from configs/beaches.csv.
+    columns:
+      - name: beach_id
+        tests: [not_null, unique]
+      - name: noaa_station
+        tests: [not_null]
