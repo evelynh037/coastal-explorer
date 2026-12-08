@@ -4,6 +4,9 @@
 !.env.example
 *.pem
 *.key
+ingestion/inaturalist/configuration.json
+ingestion/noaa/configuration.json
+ingestion/*/files/
 
 # Python
 .venv/
@@ -25,6 +28,7 @@ htmlcov/
 target/
 dbt_packages/
 logs/
+transformation/coastal_dbt/profiles.yml
 
 # Airflow
 airflow.cfg
