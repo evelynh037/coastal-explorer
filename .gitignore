@@ -4,12 +4,17 @@
 !.env.example
 *.pem
 *.key
+*.p8
+*.der
+*.priv
+*.rsa
 ingestion/inaturalist/configuration.json
 ingestion/noaa/configuration.json
 ingestion/*/files/
 
 # Python
 .venv/
+.venv-airflow/
 venv/
 __pycache__/
 *.py[cod]
@@ -38,4 +43,5 @@ logs/
 
 # Local editor and OS files
 .DS_Store
+.astro/
 .vscode/

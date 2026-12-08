@@ -1,3 +1,5 @@
 # Install with the matching official Apache Airflow constraints file.
 # See the setup instructions in README.md; do not install this unpinned file alone.
-apache-airflow>=2.10,<3
+apache-airflow==2.10.5
+python-dotenv>=1,<2
+requests>=2.31,<3

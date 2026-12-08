@@ -1,0 +1,16 @@
+astro
+.git
+.env
+.env.*
+airflow_settings.yaml
+logs/
+.venv
+airflow.db
+airflow.cfg
+.astro/standalone/
+*.pem
+*.key
+*.p8
+*.der
+*.priv
+*.rsa

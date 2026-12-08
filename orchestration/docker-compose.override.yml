@@ -1,0 +1,16 @@
+services:
+  scheduler:
+    volumes: &coastal_dbt_project
+      - ${PWD}/../transformation/coastal_dbt:/usr/local/airflow/transformation/coastal_dbt
+      - ${SNOWFLAKE_PRIVATE_KEY_PATH:?Set SNOWFLAKE_PRIVATE_KEY_PATH in the env file}:/usr/local/airflow/keys/snowflake_key.p8:ro
+    environment: &coastal_dbt_environment
+      SNOWFLAKE_PRIVATE_KEY_PATH: /usr/local/airflow/keys/snowflake_key.p8
+  dag-processor:
+    volumes: *coastal_dbt_project
+    environment: *coastal_dbt_environment
+  api-server:
+    volumes: *coastal_dbt_project
+    environment: *coastal_dbt_environment
+  triggerer:
+    volumes: *coastal_dbt_project
+    environment: *coastal_dbt_environment
