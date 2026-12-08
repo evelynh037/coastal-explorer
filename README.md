@@ -3,11 +3,11 @@
 Coastal Explorer is a beach-level marine life discovery and trip-planning data
 project. It brings together public marine-species observations from iNaturalist
 and tide data from NOAA, loads the source data into Snowflake through custom
-Fivetran Connector SDK connections, and is intended to provide curated data for
-a dbt analytics layer and Streamlit dashboard.
+Fivetran Connector SDK connections, and provides curated data through dbt and a
+Streamlit dashboard.
 
-The planned dashboard will let a user select a beach and visit date, review
-tide conditions, and explore recent species observations and locally uncommon
+The dashboard lets a user select a beach and visit date, review tide
+conditions, and explore recent species observations and locally uncommon
 sightings. This is a data exploration and trip-planning project, not a safety
 rating or a prediction of wildlife encounters.
 
@@ -30,7 +30,8 @@ rating or a prediction of wildlife encounters.
   staging, beach-level intermediate models, daily marts, and tests. The
   project has been built successfully against the configured Snowflake
   destination, including rolling species metrics and optional tide matching.
-- The Streamlit dashboard has not been implemented yet.
+- The Streamlit dashboard is implemented under [`app/`](app/); the optional
+  Airflow orchestration remains future work.
 
 Local debug run counts are validation results, not guaranteed destination
 table row counts. Local `fivetran debug` writes to a local DuckDB file; only a
@@ -42,7 +43,7 @@ deployed Fivetran connection syncs data to Snowflake.
 iNaturalist API ──> Fivetran iNaturalist connector ──┐
                                                      ├──> Snowflake / RAW
 NOAA tides API ───> Fivetran NOAA connector ─────────┘
-  Snowflake / RAW ──> dbt staging/intermediate/marts ──> Streamlit app (planned)
+  Snowflake / RAW ──> dbt staging/intermediate/marts ──> Streamlit app
 ```
 
 The connectors produce these source tables:
@@ -85,8 +86,10 @@ For local Streamlit/dbt work, copy `.env.example` to `.env` and fill in only
 the values needed by your local app or dbt profile:
 
 ```bash
-cp .env.example .env
+cp -n .env.example .env
 ```
+
+If `.env` already exists, keep it and add only any missing settings instead.
 
 The public iNaturalist and NOAA APIs do not need credentials. Never commit
 `.env`, Snowflake credentials, Fivetran API keys, private keys, or other
@@ -274,8 +277,39 @@ and thresholds have not yet been validated.
 
 ## Next project steps
 
-1. Implement the Streamlit dashboard against the dbt marts.
-2. Add daily orchestration with Airflow if required.
+1. Add daily orchestration with Airflow if required.
+
+## Run the Streamlit dashboard
+
+The app reads the dbt `DIM_BEACHES`, `INT_BEACH_TIDE_PREDICTIONS`,
+`INT_BEACH_WATER_LEVELS`, `FCT_SPECIES_ROLLING`, and
+`FCT_RARE_SPECIES_SIGHTINGS` models directly from Snowflake. Run `dbt build`
+first, then configure the same Snowflake account and target database in `.env`.
+Use an application role with `SELECT` access to the dbt `INTERMEDIATE` and
+`MARTS` schemas; set `APP_SNOWFLAKE_ROLE` to override `SNOWFLAKE_ROLE`. Database
+and schema overrides are documented in `.env.example`.
+
+From the repository root:
+
+```bash
+cp -n .env.example .env
+# Fill the Snowflake settings in .env; never commit this file.
+streamlit run app/streamlit_app.py
+```
+
+The selected visit date is limited to the preceding 365 days and the next
+seven days. Past dates display NOAA measured levels; today and future dates
+display NOAA predictions. For a future visit date, the app suggests a
+two-hour window centered on the day's lowest predicted tide only when at least
+18 forecast points span 17 hours. For today, it instead considers only
+upcoming forecast points and requires at least three readings spanning two
+hours, so a low tide earlier today does not hide a later opportunity. This is
+a tidepool-planning heuristic, not a safety assessment or a beach-specific
+suitability score. Past dates show the lowest measured window for reference,
+explicitly labeled as not a recommendation.
+The species ranking and locally uncommon sightings are based on recent
+observations, independently of the visit date. Dashboard queries are
+parameterized and cached for five minutes.
 
 The detailed requirements and acceptance criteria are in
 [`COASTAL_EXPLORER_PLAN.md`](COASTAL_EXPLORER_PLAN.md). Airflow is optional at
